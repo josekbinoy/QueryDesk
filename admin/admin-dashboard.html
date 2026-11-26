@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard | QueryDesk</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
+</head>
+<body>
+    <div class="header">
+        <a class="brand" href="../index.html">
+            <img src="../images/logo.svg" alt="QueryDesk logo" width="36" height="36">
+            <span>QueryDesk</span>
+        </a>
+        <div class="menu">
+            <a class="menu-link" href="../index.html">About</a>
+            <a class="menu-link" href="../student/create-ticket.html">Create Ticket</a>
+            <a class="menu-link" href="../student/my-tickets.html">My Tickets</a>
+            <a class="menu-link" href="admin-dashboard.html">Admin Dashboard</a>
+        </div>
+        <div class="header-buttons">
+            <a class="link-button link-light" href="../student/notifications.html">Notifications</a>
+            <a class="link-button link-light" href="../student/login.html">Login</a>
+            <a class="link-button" href="../student/signup.html">Sign Up</a>
+        </div>
+    </div>
+    <main>
+        <h2>Admin dashboard</h2>
+        <p class="hint">Overview of sample academic queries.</p>
+        <div class="card-row">
+            <div class="stat-card">
+                <p class="stat-number" id="total-count">4</p>
+                <p>Total tickets</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-number" id="open-count">1</p>
+                <p>Open</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-number" id="progress-count">1</p>
+                <p>In Progress</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-number" id="escalated-count">1</p>
+                <p>Escalated</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-number" id="resolved-count">1</p>
+                <p>Resolved</p>
+            </div>
+        </div>
+
+        <h3>Tickets by department</h3>
+        <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>Department</th>
+                    <th>Sample tickets</th>
+                </tr>
+                <tr>
+                    <td>Examination Cell</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>Accounts Office</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>IT Support Department</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>Academic Affairs Office</td>
+                    <td>1</td>
+                </tr>
+            </table>
+        </div>
+
+        <h3>All tickets</h3>
+        <div class="filter-row">
+            <div>
+                <label>Status</label>
+                <select id="admin-status" onchange="filterAdminTickets()">
+                    <option>All statuses</option>
+                    <option>Open</option>
+                    <option>In Progress</option>
+                    <option>Escalated</option>
+                    <option>Resolved</option>
+                    <option>Closed</option>
+                </select>
+            </div>
+            <div>
+                <label>Department</label>
+                <select id="admin-department" onchange="filterAdminTickets()">
+                    <option>All departments</option>
+                    <option>Examination Cell</option>
+                    <option>Accounts Office</option>
+                    <option>Academic Affairs Office</option>
+                    <option>Hostel Office</option>
+                    <option>IT Support Department</option>
+                </select>
+            </div>
+            <div>
+                <label>Category</label>
+                <select>
+                    <option>All categories</option>
+                    <option>Examination and Results</option>
+                    <option>Fees and Payments</option>
+                    <option>Attendance and Timetable</option>
+                    <option>Hostel and Facilities</option>
+                    <option>IT and Portal Access</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div>
+                <label>Search</label>
+                <input type="text" id="admin-search" placeholder="Exact ID, title or student" onkeyup="filterAdminTickets()">
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table id="admin-ticket-table">
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Student</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                </tr>
+                <tr id="admin-row-1">
+                    <td id="admin-id-1">QD-1001</td>
+                    <td id="admin-title-1">Marks missing in CSE326 result</td>
+                    <td id="admin-student-1">Anita Sharma</td>
+                    <td id="admin-dept-1">Examination Cell</td>
+                    <td id="admin-status-1">In Progress</td>
+                    <td><a href="../student/ticket-details.html">View</a></td>
+                </tr>
+                <tr id="admin-row-2">
+                    <td id="admin-id-2">QD-1002</td>
+                    <td id="admin-title-2">Fee receipt not generated</td>
+                    <td id="admin-student-2">Rahul Menon</td>
+                    <td id="admin-dept-2">Accounts Office</td>
+                    <td id="admin-status-2">Open</td>
+                    <td><a href="../student/ticket-details.html">View</a></td>
+                </tr>
+                <tr id="admin-row-3">
+                    <td id="admin-id-3">QD-1003</td>
+                    <td id="admin-title-3">Hostel Wi-Fi is not connecting</td>
+                    <td id="admin-student-3">Anita Sharma</td>
+                    <td id="admin-dept-3">IT Support Department</td>
+                    <td id="admin-status-3">Resolved</td>
+                    <td><a href="../student/ticket-details.html">View</a></td>
+                </tr>
+                <tr id="admin-row-4">
+                    <td id="admin-id-4">QD-1004</td>
+                    <td id="admin-title-4">Attendance shortage not updated</td>
+                    <td id="admin-student-4">Rahul Menon</td>
+                    <td id="admin-dept-4">Academic Affairs Office</td>
+                    <td id="admin-status-4">Escalated</td>
+                    <td><a href="../student/ticket-details.html">View</a></td>
+                </tr>
+            </table>
+        </div>
+        <div class="demo-note">
+            Dashboard totals are calculated from the sample table. Status and department filters work, and search matches the exact ID, title or student name. Records are sample data and are not saved or updated.
+        </div>
+    </main>
+</body>
+</html>
